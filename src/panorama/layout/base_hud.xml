@@ -1,0 +1,13 @@
+<!-- xml reconstructed by Source 2 Viewer 21.2.0.0 - https://valveresourceformat.github.io -->
+<!-- i think we should put our stuff here-->
+<root>
+    <scripts>
+        <include src="s2r://panorama/scripts/game.vjs_c" />
+    </scripts>
+	<styles>
+		<include src="s2r://panorama/styles/base.vcss" />
+	</styles>
+	<Panel class="WindowRoot" hittest="false" disallowedstyleflags="hover,descendantfocus">
+		<CitadelHud id="Hud" hittest="false" />
+	</Panel>
+</root>
