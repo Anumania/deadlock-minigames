@@ -1,0 +1,23 @@
+{
+  "name": "deadlock-minigames",
+  "version": "1.0.0",
+  "description": "Prerequisites:\r - [Source 2 Viewer CLI](https://s2v.app/) on your `PATH`\r - [CSDK](https://deadlockmodding.pages.dev/modding-tools/csdk-13) in `CSDK_PATH`",
+  "homepage": "https://github.com/Anumania/deadlock-minigames#readme",
+  "bugs": {
+    "url": "https://github.com/Anumania/deadlock-minigames/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Anumania/deadlock-minigames.git"
+  },
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "pano-typed": "github:StrataSource/pano-typed",
+    "typescript": "^7.0.2"
+  }
+}

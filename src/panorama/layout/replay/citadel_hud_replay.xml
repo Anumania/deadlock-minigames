@@ -4,26 +4,21 @@
 
     <!-- CHANGES Include our scripts -->
     <scripts>
-        <include src="s2r://panorama/scripts/minigame_scripts.vjs_c" />
+        <include src="s2r://panorama/scripts/minigame_scripts.vts_c" />
     </scripts>
     <!-- CHANGES END -->
 
     <styles>
-        <include src="s2r://panorama/styles/citadel_base_styles.vcss" />
-        <include src="s2r://panorama/styles/replay/citadel_hud_replay.vcss" />
+        <include src="s2r://panorama/styles/citadel_base_styles.vcss_c" />
+        <include src="s2r://panorama/styles/replay/citadel_hud_replay.vcss_c" />
 
     <!-- CHANGES Include our styles -->
-        <include src="s2r://panorama/scripts/minigame_styles.vcss" />
+        <include src="s2r://panorama/styles/minigame_styles.vcss_c" />
     <!-- CHANGES END -->
 
     </styles>
 
     <CitadelHudReplay class="Hidden" acceptsfocus="false" hittest="false">
-    <!-- CHANGES Add our panels and stuff -->
-        <Panel class="Minigames">
-            <Label text="Balls" />
-        </Panel>
-    <!-- CHANGES END -->
         <Panel id="SpectatorOptionsContainer">
             <Panel id="PlaybackControls" hittest="false">
                 <Panel id="MainPlaybackControls">
@@ -41,7 +36,6 @@
                                 <Label id="Speed4" class="SpeedDropdownOption" speed="4" text="#Citadel_Replay_Speed_4" />
                                 <Label id="Speed8" class="SpeedDropdownOption" speed="8" text="#Citadel_Replay_Speed_8" />
                                 <Label id="Speed16" class="SpeedDropdownOption" speed="16" text="#Citadel_Replay_Speed_16" />
-                                <Label text="BallsBallsBallsBallsBallsBallsBallsBallsBallsBallsBallsBallsBallsBalls" />
                             </DropDown>
                             <Button class="JumpButton" onactivate="CitadelReplayIncrementSpeedStep( 1 )" onmouseover="UIShowTextTooltip( #citadel_keybind_increase_replay_speed )" onmouseout="UIHideTextTooltip()">
                                 <Panel id="SpeedMore" class="JumpButtonIcon" />

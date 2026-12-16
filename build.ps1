@@ -39,5 +39,5 @@ Copy-Item ./src "${CSDK_Path}\content\citadel_addons\${ProjectName}" -Recurse
 
 
 & "${CSDK_Path}\game\bin\win64\resourcecompiler.exe" -game "${CSDK_Path}\game\citadel" -i "${CSDK_Path}\content\citadel_addons\${ProjectName}\panorama\*" -r 
-& Source2Viewer-CLI -i "${CSDK_Path}\game\citadel_addons\${ProjectName}" --vpk_create "pak002.vpk"
+& Source2Viewer-CLI -i "${CSDK_Path}\game\citadel_addons\${ProjectName}" --vpk_create "pak02_dir.vpk"
 
