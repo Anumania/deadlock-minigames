@@ -1,10 +1,43 @@
-#clean slate
-rm "${Env:CSDK_PATH}\game\citadel_addons\deadlock-minigames" -Recurse -Force
-rm "${Env:CSDK_PATH}\content\citadel_addons\deadlock-minigames" -Recurse -Force
+$ProjectName = "deadlock-minigames"
+$CSDK_Path
 
-cp ./src "${Env:CSDK_PATH}\content\citadel_addons\deadlock-minigames" -Recurse 
+# So it doesn't error if it doesn't exist yet
+function RemoveIfExists {
+    param ( [string]$Path )
+    if (Test-Path -Path $Path) { Remove-Item $Path -Recurse -Force }
+}
+
+if (Test-Path Env:CSDK_PATH) {
+    $CSDK_Path = Env:CSDK_PATH
+} elseif (Test-Path "C:\Reduced_CSDK_13") { # Somewhat sane default path
+    $CSDK_Path = "C:\Reduced_CSDK_13"
+} else {
+    Write-Error "Couldn't find CSDK, please define its location in the CSDK_PATH environment variable."
+    exit 1
+}
+
+# Find csdkcfg.exe in CSDK path to make sure it's actually CSDK
+# Search recursively in case it's a folder deeper
+$MainExecutable = Get-ChildItem -Path $CSDK_Path -Filter "csdkcfg.exe" -File -Recurse -Depth 2 -ErrorAction SilentlyContinue | Select-Object -First 1
+if ($MainExecutable) {
+    $CSDK_Path = $MainExecutable.DirectoryName
+} else {
+    Write-Error "CSDK is installed but csdkcfg.exe couldn't be found."
+    exit 1
+}
+
+if (-not (Get-Command "Source2Viewer-CLI" -ErrorAction SilentlyContinue)) {
+    Write-Error "Source2Viewer-CLI is not on your PATH."
+    exit 1
+}
+
+# Clean slate
+RemoveIfExists -Path "${CSDK_Path}\game\citadel_addons\${ProjectName}"
+RemoveIfExists -Path "${CSDK_Path}\content\citadel_addons\${ProjectName}"
+
+Copy-Item ./src "${CSDK_Path}\content\citadel_addons\${ProjectName}" -Recurse 
 
 
-resourcecompiler -game "${Env:CSDK_PATH}\game\citadel" -i "${Env:CSDK_PATH}\content\citadel_addons\deadlock-minigames\panorama\*" -r 
-Source2Viewer-CLI.exe -i "${Env:CSDK_PATH}\game\citadel_addons\deadlock-minigames" --vpk_create "out.vpk"
+& "${CSDK_Path}\game\bin\win64\resourcecompiler.exe" -game "${CSDK_Path}\game\citadel" -i "${CSDK_Path}\content\citadel_addons\${ProjectName}\panorama\*" -r 
+& Source2Viewer-CLI -i "${CSDK_Path}\game\citadel_addons\${ProjectName}" --vpk_create "out.vpk"
 
