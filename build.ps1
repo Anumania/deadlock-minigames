@@ -31,13 +31,20 @@ if (-not (Get-Command "Source2Viewer-CLI" -ErrorAction SilentlyContinue)) {
     exit 1
 }
 
+$GameDir = "${CSDK_Path}\game\citadel_addons\${ProjectName}"
+$ContentDir = "${CSDK_Path}\content\citadel_addons\${ProjectName}"
+
 # Clean slate
-RemoveIfExists -Path "${CSDK_Path}\game\citadel_addons\${ProjectName}"
-RemoveIfExists -Path "${CSDK_Path}\content\citadel_addons\${ProjectName}"
+RemoveIfExists -Path $GameDir
+RemoveIfExists -Path $ContentDir
 
-Copy-Item ./src "${CSDK_Path}\content\citadel_addons\${ProjectName}" -Recurse 
+Copy-Item ./src $ContentDir -Recurse 
+
+# # Replace with our transpiled scripts .ts -> .js (maybe there's a better way)
+# Remove-Item "${ContentDir}\panorama\scripts" -Recurse -Force
+# robocopy ".\build\panorama\scripts\" "${ContentDir}\panorama\scripts\" *.js /S /NJH /NDL /NJS /NP
 
 
-& "${CSDK_Path}\game\bin\win64\resourcecompiler.exe" -game "${CSDK_Path}\game\citadel" -i "${CSDK_Path}\content\citadel_addons\${ProjectName}\panorama\*" -r 
-& Source2Viewer-CLI -i "${CSDK_Path}\game\citadel_addons\${ProjectName}" --vpk_create "pak02_dir.vpk"
+& "${CSDK_Path}\game\bin\win64\resourcecompiler.exe" -game "${CSDK_Path}\game\citadel" -i "${ContentDir}\panorama\*" -r 
+& Source2Viewer-CLI -i $GameDir --vpk_create "pak02_dir.vpk"
 
