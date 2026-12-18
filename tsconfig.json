@@ -7,7 +7,7 @@
 
     // Environment Settings
     // See also https://aka.ms/tsconfig/module
-    "module": "nodenext",
+    "module": "esnext", 
     "target": "esnext",
     "typeRoots": ["./node_modules/pano-typed"],
     "types": ["p2ce"],
@@ -39,7 +39,7 @@
     "verbatimModuleSyntax": true,
     "isolatedModules": true,
     "noUncheckedSideEffectImports": true,
-    "moduleDetection": "force",
+    "moduleDetection": "legacy", // Don't emit weird export stuff
     "skipLibCheck": true,
   }
 }

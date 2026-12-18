@@ -13,7 +13,7 @@
 
     <!-- CHANGES Include our scripts -->
     <scripts>
-        <include src="s2r://panorama/scripts/minigame_scripts.vts_c" />
+        <include src="s2r://panorama/scripts/minigame_scripts.vjs_c" />
     </scripts>
     <!-- CHANGES END -->
 
@@ -36,6 +36,7 @@
                                 <Label id="Speed4" class="SpeedDropdownOption" speed="4" text="#Citadel_Replay_Speed_4" />
                                 <Label id="Speed8" class="SpeedDropdownOption" speed="8" text="#Citadel_Replay_Speed_8" />
                                 <Label id="Speed16" class="SpeedDropdownOption" speed="16" text="#Citadel_Replay_Speed_16" />
+                                <Label text="BallsBallsBallsBallsBallsBalls" onload="DumbassOnLoad();"/>
                             </DropDown>
                             <Button class="JumpButton" onactivate="CitadelReplayIncrementSpeedStep( 1 )" onmouseover="UIShowTextTooltip( #citadel_keybind_increase_replay_speed )" onmouseout="UIHideTextTooltip()">
                                 <Panel id="SpeedMore" class="JumpButtonIcon" />

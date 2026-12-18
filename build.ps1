@@ -1,4 +1,5 @@
 $ProjectName = "deadlock-minigames"
+$CSDK_Version = 13
 $CSDK_Path
 
 # So it doesn't error if it doesn't exist yet
@@ -9,8 +10,8 @@ function RemoveIfExists {
 
 if (Test-Path Env:CSDK_PATH) {
     $CSDK_Path = Env:CSDK_PATH
-} elseif (Test-Path "C:\Reduced_CSDK_13") { # Somewhat sane default path
-    $CSDK_Path = "C:\Reduced_CSDK_13"
+} elseif (Test-Path "C:\Reduced_CSDK_${CSDK_Version}") { # Somewhat sane default path
+    $CSDK_Path = "C:\Reduced_CSDK_${CSDK_Version}"
 } else {
     Write-Error "Couldn't find CSDK, please define its location in the CSDK_PATH environment variable."
     exit 1
@@ -40,11 +41,11 @@ RemoveIfExists -Path $ContentDir
 
 Copy-Item ./src $ContentDir -Recurse 
 
-# # Replace with our transpiled scripts .ts -> .js (maybe there's a better way)
-# Remove-Item "${ContentDir}\panorama\scripts" -Recurse -Force
-# robocopy ".\build\panorama\scripts\" "${ContentDir}\panorama\scripts\" *.js /S /NJH /NDL /NJS /NP
+# Replace with our transpiled scripts .ts -> .js (maybe there's a better way)
+Remove-Item "${ContentDir}\panorama\scripts" -Recurse -Force
+robocopy ".\build\panorama\scripts\" "${ContentDir}\panorama\scripts\" *.js /S /NJH /NDL /NJS /NP
 
 
 & "${CSDK_Path}\game\bin\win64\resourcecompiler.exe" -game "${CSDK_Path}\game\citadel" -i "${ContentDir}\panorama\*" -r 
-& Source2Viewer-CLI -i $GameDir --vpk_create "pak02_dir.vpk"
+& Source2Viewer-CLI -i $GameDir --vpk_create "pak01_dir.vpk"
 
